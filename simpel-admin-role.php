@@ -12,7 +12,9 @@ function create_simpel_admin_role() {
     $capabilities_to_remove = [
         'activate_plugins', 'delete_plugins', 'edit_plugins', 'install_plugins', 'update_plugins',
         'switch_themes', 'edit_themes', 'delete_themes', 'install_themes', 'update_themes',
-        'update_core', 'manage_options'
+        'update_core', 'manage_options',
+        // Run code or upload any file type: nettsmed-admin-google treats these as admin (TSK-22529).
+        'edit_files', 'unfiltered_upload'
     ];
 
     foreach ($capabilities_to_remove as $capability) {
