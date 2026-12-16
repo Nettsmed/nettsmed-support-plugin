@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- The `simpel_admin` role no longer gets `edit_files` or `unfiltered_upload`.
+  Both let a user run code or upload any file type, and `nettsmed-admin-google`
+  counts them as administrator rights, so customer admins holding them would be
+  stopped by the Google-only gate. The role is rebuilt on every `init`, so the
+  change reaches every site on update. (TSK-22529)
+
 - The Min side SSO 403 page no longer tells blocked users to "log in with an
   administrator account" — `simpel_admin` customers also pass the gate, so the
   message now points them to a site administrator instead. (TSK-19523)
